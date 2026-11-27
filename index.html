@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b3d26" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>オセロ最善手アシスタント</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>オセロ最善手アシスタント</h1>
+      <div class="tabs">
+        <button class="tab active" data-mode="assist">アシスト</button>
+        <button class="tab" data-mode="play">AIと対戦</button>
+      </div>
+    </header>
+
+    <div id="scorebar">
+      <div class="score black"><span class="disc-ico"></span><span id="blackCount">2</span></div>
+      <div id="turnInfo">黒の手番</div>
+      <div class="score white"><span class="disc-ico"></span><span id="whiteCount">2</span></div>
+    </div>
+
+    <div id="evalWrap">
+      <div id="evalBar"><div id="evalFill"></div><div id="evalMid"></div></div>
+      <div id="evalText">最善手を計算してください</div>
+    </div>
+
+    <div id="boardWrap">
+      <div id="board" aria-label="オセロ盤"></div>
+      <div id="thinking" class="hidden"><div class="spinner"></div><span id="thinkText">読み中…</span></div>
+    </div>
+
+    <!-- Assist (analyze) controls -->
+    <section id="assistControls" class="controls">
+      <button id="btnBest" class="primary big">★ 最善手を計算</button>
+      <div class="row">
+        <button id="btnPass" class="ghost">パス</button>
+        <button id="btnUndo" class="ghost">待った</button>
+        <button id="btnTurn" class="ghost">手番: <b id="turnLabel">黒</b></button>
+      </div>
+      <div class="row">
+        <button id="btnEdit" class="ghost">✎ 盤を編集</button>
+        <button id="btnInit" class="ghost">初期配置</button>
+        <button id="btnClear" class="ghost">全消し</button>
+      </div>
+      <div id="candidates"></div>
+      <p class="hint-note">対局中の盤面をタップで再現 →「最善手を計算」。盤がズレたら「盤を編集」で修正できます。</p>
+    </section>
+
+    <!-- Play controls -->
+    <section id="playControls" class="controls hidden">
+      <div class="row">
+        <button id="btnNew" class="primary">新規対局</button>
+        <button id="btnHint" class="ghost">💡 ヒント</button>
+        <button id="btnPassP" class="ghost">パス</button>
+        <button id="btnUndoP" class="ghost">待った</button>
+      </div>
+      <div class="row seg">
+        <span>あなた:</span>
+        <button class="segbtn active" data-color="B">● 黒(先)</button>
+        <button class="segbtn" data-color="W">○ 白(後)</button>
+      </div>
+    </section>
+
+    <div class="row strengthRow">
+      <label for="strength">AIの強さ（思考 <b id="strengthVal">3.0</b> 秒）</label>
+      <input type="range" id="strength" min="500" max="12000" step="500" value="3000" />
+    </div>
+
+    <footer>
+      <span id="engineInfo">エンジン準備完了</span>
+    </footer>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "オセロ最善手アシスタント",
+  "short_name": "オセロ最善手",
+  "description": "強力なオセロAIが最善手を教えてくれるアシスタント。対局再現・完全読み終盤・AI対戦対応。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1512",
+  "theme_color": "#0b3d26",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
