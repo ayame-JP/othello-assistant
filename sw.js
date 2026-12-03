@@ -1,6 +1,6 @@
 /* Offline app-shell cache. Bump CACHE when files change. */
 'use strict';
-const CACHE = 'othello-assist-v1';
+const CACHE = 'othello-assist-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const ASSETS = [
   './app.js',
   './engine.js',
   './worker.js',
+  './othello-wasm.js',
+  './othello-wasm.wasm',
   './manifest.webmanifest',
   './icon.svg',
 ];
